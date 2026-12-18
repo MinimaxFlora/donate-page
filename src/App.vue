@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Github, Heart, Moon, Sun } from 'lucide-vue-next'
-import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
-import { watch } from 'vue'
+import { ChevronDown, Github, Heart, Moon, Sun } from 'lucide-vue-next'
+import { darkTheme, NConfigProvider, NDropdown, type GlobalThemeOverrides } from 'naive-ui'
+import { computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
 import { localeOptions, type Locale } from '@/i18n'
@@ -22,6 +22,9 @@ const themeOverrides: GlobalThemeOverrides = {
   Button: { borderRadiusMedium: '2px', borderRadiusLarge: '2px' },
 }
 const { t, locale } = useI18n()
+const currentLocaleLabel = computed(
+  () => localeOptions.find((option) => option.key === store.locale)?.label ?? '简体中文',
+)
 
 store.applyTheme()
 locale.value = store.locale
@@ -52,6 +55,21 @@ watch(
         /></RouterLink>
 
         <nav class="flex items-center gap-1.5">
+          <NDropdown
+            trigger="click"
+            :options="[...localeOptions]"
+            @select="(key: string) => store.setLocale(key as Locale)"
+          >
+            <button
+              type="button"
+              class="inline-flex h-10 items-center gap-1 rounded-full border border-stone-300/80 bg-white/70 px-3.5 text-sm transition-colors hover:bg-neutral-950 hover:text-white dark:border-white/15 dark:bg-white/5 dark:hover:bg-white dark:hover:text-neutral-950"
+              :aria-label="t('nav.language')"
+              :title="t('nav.language')"
+            >
+              {{ currentLocaleLabel }}
+              <ChevronDown class="size-4 opacity-60" />
+            </button>
+          </NDropdown>
           <button
             type="button"
             class="grid size-10 place-items-center rounded-full border border-stone-300/80 bg-white/70 dark:border-white/15 dark:bg-white/5 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
@@ -73,28 +91,6 @@ watch(
           </a>
         </nav>
       </header>
-
-      <div
-        class="mx-auto flex w-full max-w-6xl shrink-0 flex-wrap items-center gap-1 px-5 sm:px-8"
-        role="group"
-        :aria-label="t('nav.language')"
-      >
-        <button
-          v-for="option in localeOptions"
-          :key="option.key"
-          type="button"
-          class="rounded-full px-3 py-1.5 text-[13px] transition-colors"
-          :class="
-            store.locale === option.key
-              ? 'bg-neutral-950 font-semibold text-white dark:bg-white dark:text-neutral-950'
-              : 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white'
-          "
-          :aria-pressed="store.locale === option.key"
-          @click="store.setLocale(option.key as Locale)"
-        >
-          {{ option.label }}
-        </button>
-      </div>
 
       <div class="min-h-0 flex-1 overflow-hidden"><RouterView /></div>
 

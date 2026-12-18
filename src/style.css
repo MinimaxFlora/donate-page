@@ -79,6 +79,17 @@ body {
 
 .amount-custom .n-input {
   height: 100%;
-  min-height: 3.5rem;
+  min-height: 3.25rem;
   border-radius: 1rem;
+}
+
+.amount-selected {
+  background-color: #0c0a09 !important;
+  border-color: #0c0a09 !important;
+  color: #ffffff !important;
+}
+.dark .amount-selected {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0c0a09 !important;
 }

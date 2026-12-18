@@ -65,7 +65,7 @@ async function pay() {
 
 <template>
   <main class="mx-auto flex h-full w-full max-w-6xl items-center px-5 sm:px-8">
-    <section class="grid w-full items-center gap-8 py-4 lg:grid-cols-[1fr_28rem] lg:gap-16">
+    <section class="grid w-full items-center gap-6 py-2 lg:grid-cols-[1fr_28rem] lg:gap-16">
       <div>
         <h1 class="hero-title font-display max-w-xl font-semibold">
           {{ t('hero.title') }}
@@ -85,7 +85,7 @@ async function pay() {
       </div>
 
       <div
-        class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-7 dark:border-white/10 dark:bg-neutral-900"
+        class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-6 dark:border-white/10 dark:bg-neutral-900"
       >
         <div class="flex items-baseline justify-between">
           <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
@@ -93,15 +93,15 @@ async function pay() {
           </h2>
           <span class="text-xs tabular-nums opacity-40">01</span>
         </div>
-        <div class="mt-6 grid grid-cols-3 gap-2.5">
+        <div class="mt-4 grid grid-cols-3 gap-2.5">
           <button
             v-for="amount in suggestedAmounts"
             :key="amount"
             type="button"
-            class="rounded-2xl border px-2 py-4 text-base font-semibold tabular-nums transition-colors"
+            class="rounded-2xl border px-2 py-3.5 text-base font-semibold tabular-nums transition-colors"
             :class="
               store.amount === amount && custom === null
-                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-white dark:bg-white dark:text-neutral-950'
+                ? 'amount-selected'
                 : 'border-stone-200 bg-stone-50 hover:border-stone-400 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10'
             "
             @click="chooseAmount(amount)"
@@ -126,20 +126,20 @@ async function pay() {
           <p v-if="invalid" class="mt-2 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
         </div>
 
-        <div class="mt-7 flex items-baseline justify-between">
+        <div class="mt-5 flex items-baseline justify-between">
           <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
             {{ t('checkout.method') }}
           </h2>
           <span class="text-xs tabular-nums opacity-40">02</span>
         </div>
-        <div class="mt-6 space-y-2.5" role="radiogroup" :aria-label="t('checkout.method')">
+        <div class="mt-4 space-y-2" role="radiogroup" :aria-label="t('checkout.method')">
           <button
             v-for="item in paymentMethods"
             :key="item.id"
             type="button"
             role="radio"
             :aria-checked="method.id === item.id"
-            class="flex w-full items-center gap-4 rounded-2xl border px-4 py-3.5 text-start transition-colors"
+            class="flex w-full items-center gap-4 rounded-2xl border px-4 py-2.5 text-start transition-colors"
             :class="
               method.id === item.id
                 ? 'border-neutral-950 bg-stone-50 dark:border-white dark:bg-white/5'
@@ -148,7 +148,7 @@ async function pay() {
             @click="store.setMethod(item.id)"
           >
             <span
-              class="grid size-10 shrink-0 place-items-center rounded-full text-white"
+              class="grid size-9 shrink-0 place-items-center rounded-full text-white"
               :style="{ backgroundColor: item.accent }"
             >
               <BrandMark :id="item.id" class="size-5" />
@@ -158,22 +158,22 @@ async function pay() {
           </button>
         </div>
 
-        <div class="mt-6 flex items-baseline justify-between">
+        <div class="mt-4 flex items-baseline justify-between">
           <span class="text-sm opacity-60">{{ t('checkout.total') }}</span>
-          <span class="font-display text-4xl font-semibold tabular-nums">
+          <span class="font-display text-3xl font-semibold tabular-nums">
             ¥{{ (store.amount ?? 0).toFixed(2) }}
           </span>
         </div>
         <button
           type="button"
-          class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 py-4 font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-30 dark:bg-white dark:text-neutral-950"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 py-3.5 font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-30 dark:bg-white dark:text-neutral-950"
           :disabled="!store.amount || paying"
           @click="pay"
         >
           {{ paying ? t('checkout.redirecting') : t('checkout.pay') }}
           <ArrowRight class="size-4 rtl:rotate-180" />
         </button>
-        <p class="mt-4 text-center text-xs leading-5 opacity-50">{{ t('checkout.secure') }}</p>
+        <p class="mt-3 text-center text-xs leading-5 opacity-50">{{ t('checkout.secure') }}</p>
       </div>
     </section>
 
