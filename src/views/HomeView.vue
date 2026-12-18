@@ -64,31 +64,28 @@ async function pay() {
 </script>
 
 <template>
-  <main class="mx-auto w-full max-w-6xl px-5 sm:px-8">
-    <section class="grid gap-14 pt-8 pb-24 lg:grid-cols-[1fr_30rem] lg:gap-20 lg:pt-14">
+  <main class="mx-auto flex h-full w-full max-w-6xl items-center px-5 sm:px-8">
+    <section class="grid w-full items-center gap-8 py-4 lg:grid-cols-[1fr_28rem] lg:gap-16">
       <div>
-        <p class="text-xs font-semibold tracking-[0.32em] uppercase opacity-50">
-          {{ t('hero.badge') }}
-        </p>
-        <h1 class="font-display mt-5 max-w-xl text-5xl leading-[1.12] font-semibold sm:text-6xl">
+        <h1 class="hero-title font-display max-w-xl font-semibold">
           {{ t('hero.title') }}
         </h1>
-        <p class="mt-7 max-w-lg text-base leading-8 opacity-70">{{ t('hero.subtitle') }}</p>
-        <div class="mt-12 max-w-lg border-t border-current/15">
+        <p class="hero-body mt-5 max-w-lg opacity-70">{{ t('hero.subtitle') }}</p>
+        <div class="purpose-list mt-8 max-w-lg border-t border-current/15">
           <div
             v-for="key in ['server', 'device', 'time']"
             :key="key"
-            class="flex items-baseline justify-between gap-8 border-b border-current/15 py-4"
+            class="flex items-baseline justify-between gap-8 border-b border-current/15 py-3"
           >
             <h3 class="text-sm font-semibold">{{ t(`purpose.items.${key}.title`) }}</h3>
             <p class="text-end text-sm opacity-60">{{ t(`purpose.items.${key}.text`) }}</p>
           </div>
         </div>
-        <p class="mt-8 max-w-lg text-xs leading-6 opacity-50">{{ t('hero.note') }}</p>
+        <p class="mt-5 max-w-lg text-xs leading-5 opacity-50">{{ t('hero.note') }}</p>
       </div>
 
       <div
-        class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-9 dark:border-white/10 dark:bg-neutral-900"
+        class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-7 dark:border-white/10 dark:bg-neutral-900"
       >
         <div class="flex items-baseline justify-between">
           <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
@@ -131,7 +128,7 @@ async function pay() {
           <p v-if="invalid" class="mt-2 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
         </div>
 
-        <div class="mt-10 flex items-baseline justify-between">
+        <div class="mt-7 flex items-baseline justify-between">
           <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
             {{ t('checkout.method') }}
           </h2>
@@ -163,7 +160,7 @@ async function pay() {
           </button>
         </div>
 
-        <div class="mt-8 flex items-baseline justify-between">
+        <div class="mt-6 flex items-baseline justify-between">
           <span class="text-sm opacity-60">{{ t('checkout.total') }}</span>
           <span class="font-display text-4xl font-semibold tabular-nums">
             ¥{{ (store.amount ?? 0).toFixed(2) }}

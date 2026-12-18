@@ -15,8 +15,46 @@
   --color-gold-light: #d4d4d4;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body,
+#app {
+  height: 100dvh;
+  overflow: hidden;
+}
+:root {
+  --hero-size: clamp(2rem, 5.2vw, 3.4rem);
+  --body-size: clamp(0.85rem, 1.15vw, 0.95rem);
+}
+html[lang='en'] {
+  --hero-size: clamp(1.9rem, 4.4vw, 3rem);
+}
+html[lang='ru'] {
+  --hero-size: clamp(1.8rem, 4vw, 2.8rem);
+  --body-size: 0.88rem;
+}
+html[lang='fa'] {
+  --hero-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  --body-size: 0.92rem;
+}
+html[lang='ko'],
+html[lang='ja'] {
+  --hero-size: clamp(1.9rem, 4.6vw, 3.1rem);
+}
+.hero-title {
+  font-size: var(--hero-size);
+  line-height: 1.12;
+}
+.hero-body {
+  font-size: var(--body-size);
+  line-height: 1.65;
+}
+@media (max-height: 700px) {
+  :root {
+    --hero-size: 2rem;
+  }
+  .purpose-list {
+    display: none;
+  }
 }
 
 body {

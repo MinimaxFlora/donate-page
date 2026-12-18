@@ -43,16 +43,13 @@ watch(
     :theme="store.theme === 'dark' ? darkTheme : null"
     :theme-overrides="themeOverrides"
   >
-    <div class="relative min-h-dvh">
-      <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-        <RouterLink to="/" class="group flex items-center gap-3">
-          <span class="leading-tight">
-            <span class="block font-bold tracking-tight">{{ t('nav.brand') }}</span>
-            <span class="block text-xs tracking-[0.22em] opacity-50 uppercase">
-              {{ t('nav.support') }}
-            </span>
-          </span>
-        </RouterLink>
+    <div class="relative flex h-dvh flex-col overflow-hidden">
+      <header
+        class="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
+      >
+        <RouterLink to="/" aria-label="Home"
+          ><img src="/logo.svg" alt="" class="size-9"
+        /></RouterLink>
 
         <nav class="flex items-center gap-1.5">
           <button
@@ -78,7 +75,7 @@ watch(
       </header>
 
       <div
-        class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-1.5 px-5 sm:px-8"
+        class="mx-auto flex w-full max-w-6xl shrink-0 flex-wrap items-center gap-1 px-5 sm:px-8"
         role="group"
         :aria-label="t('nav.language')"
       >
@@ -99,13 +96,13 @@ watch(
         </button>
       </div>
 
-      <RouterView />
+      <div class="min-h-0 flex-1 overflow-hidden"><RouterView /></div>
 
-      <footer class="mx-auto w-full max-w-6xl px-5 pt-10 pb-10 sm:px-8">
+      <footer class="mx-auto w-full max-w-6xl shrink-0 px-5 pb-3 sm:px-8">
         <div
-          class="flex flex-col items-center justify-between gap-3 border-t border-current/15 pt-7 text-sm opacity-50 sm:flex-row dark:border-white/10"
+          class="flex items-center justify-between gap-3 border-t border-current/15 pt-3 text-xs opacity-50"
         >
-          <p>© {{ new Date().getFullYear() }} MinimaxFlora</p>
+          <img src="/logo.svg" alt="" class="size-5 opacity-80" />
           <p class="inline-flex items-center gap-2">
             <Heart class="size-4" />
             {{ t('footer') }}

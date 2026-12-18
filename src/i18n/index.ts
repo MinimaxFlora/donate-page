@@ -16,14 +16,11 @@ export const messages = {
       title: '赞助支持 · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: '赞助支持',
       github: 'GitHub',
       theme: '切换深浅色',
       language: '语言',
     },
     hero: {
-      badge: '开源赞助',
       title: '让开源，继续发生。',
       subtitle:
         '您的每一份心意，都会变成服务器、测试设备与深夜里多修好的一个问题。感谢您与这些项目站在一起。',
@@ -80,14 +77,11 @@ export const messages = {
       title: '贊助支援 · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: '贊助支援',
       github: 'GitHub',
       theme: '切換深淺色',
       language: '語言',
     },
     hero: {
-      badge: '開源贊助',
       title: '讓開源，繼續發生。',
       subtitle:
         '您的每一份心意，都會變成伺服器、測試裝置與深夜裡多修好的一個問題。感謝您與這些專案站在一起。',
@@ -144,14 +138,11 @@ export const messages = {
       title: 'Support · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: 'Support',
       github: 'GitHub',
       theme: 'Toggle color theme',
       language: 'Language',
     },
     hero: {
-      badge: 'Open-source support',
       title: 'Keep open source moving forward.',
       subtitle:
         'Every contribution becomes servers, test devices, and one more issue fixed late at night. Thank you for standing with these projects.',
@@ -208,14 +199,11 @@ export const messages = {
       title: '후원 · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: '후원',
       github: 'GitHub',
       theme: '테마 전환',
       language: '언어',
     },
     hero: {
-      badge: '오픈소스 후원',
       title: '오픈소스가 계속되도록.',
       subtitle:
         '여러분의 후원은 서버와 테스트 장비, 그리고 밤늦게 해결하는 또 하나의 문제가 됩니다. 함께해 주셔서 감사합니다.',
@@ -272,14 +260,11 @@ export const messages = {
       title: 'サポート · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: 'サポート',
       github: 'GitHub',
       theme: 'テーマ切替',
       language: '言語',
     },
     hero: {
-      badge: 'オープンソース支援',
       title: 'オープンソースを、前に進めよう。',
       subtitle:
         '皆さまの支援はサーバーやテスト機材、そして夜更けに直すもう一つの不具合になります。ありがとうございます。',
@@ -336,14 +321,11 @@ export const messages = {
       title: 'Поддержка · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: 'Поддержка',
       github: 'GitHub',
       theme: 'Сменить тему',
       language: 'Язык',
     },
     hero: {
-      badge: 'Поддержка open source',
       title: 'Пусть open source движется дальше.',
       subtitle:
         'Каждый вклад превращается в серверы, тестовые устройства и ещё одну исправленную поздно ночью проблему. Спасибо, что вы с этими проектами.',
@@ -401,14 +383,11 @@ export const messages = {
       title: 'حمایت · MinimaxFlora',
     },
     nav: {
-      brand: 'MinimaxFlora',
-      support: 'حمایت',
       github: 'GitHub',
       theme: 'تغییر پوسته',
       language: 'زبان',
     },
     hero: {
-      badge: 'حمایت از متن‌باز',
       title: 'بگذاریم متن‌باز ادامه پیدا کند.',
       subtitle:
         'هر حمایت شما به سرور، دستگاه تست و یک مشکل دیگر که نیمه‌شب حل می‌شود تبدیل می‌شود. ممنون که کنار این پروژه‌ها هستید.',
