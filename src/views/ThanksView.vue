@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Github, Heart } from 'lucide-vue-next'
+import { ArrowLeft, Github } from 'lucide-vue-next'
 import { Motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
@@ -16,7 +16,7 @@ const { t } = useI18n()
       :transition="{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }"
       class="grid size-24 place-items-center rounded-[2rem] bg-stone-950 text-gold-light shadow-2xl dark:bg-gold-light dark:text-stone-950"
     >
-      <Heart class="size-11 fill-current" />
+      <img :src="'logo.svg'" alt="" class="size-16" />
     </Motion>
     <h1 class="font-display mt-10 text-6xl font-semibold tracking-tight">
       {{ t('thanks.title') }}

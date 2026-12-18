@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Github, Heart, Languages, Moon, Sun } from 'lucide-vue-next'
-import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
+import { darkTheme, NConfigProvider, NDropdown, type GlobalThemeOverrides } from 'naive-ui'
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
+import { localeOptions, type Locale } from '@/i18n'
 import { usePreferencesStore } from '@/stores/preferences'
 
 const store = usePreferencesStore()
@@ -26,6 +27,7 @@ const { t, locale } = useI18n()
 store.applyTheme()
 locale.value = store.locale
 document.documentElement.lang = store.locale
+document.documentElement.dir = store.locale === 'fa' ? 'rtl' : 'ltr'
 
 watch(
   () => store.locale,
@@ -60,11 +62,11 @@ watch(
 
       <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <RouterLink to="/" class="group flex items-center gap-3">
-          <span
-            class="grid size-11 place-items-center rounded-2xl bg-stone-950 text-gold-light shadow-lg shadow-stone-950/20 transition duration-500 group-hover:-rotate-6 dark:bg-gold-light dark:text-stone-950"
-          >
-            <Heart class="size-5 fill-current" />
-          </span>
+          <img
+            :src="'logo.svg'"
+            alt=""
+            class="size-11 transition duration-500 group-hover:-rotate-6"
+          />
           <span class="leading-tight">
             <span class="block font-bold tracking-tight">{{ t('nav.brand') }}</span>
             <span
@@ -76,15 +78,20 @@ watch(
         </RouterLink>
 
         <nav class="flex items-center gap-1.5">
-          <button
-            type="button"
-            class="grid size-11 place-items-center rounded-full border border-stone-900/10 bg-white/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-            :aria-label="t('nav.language')"
-            :title="t('nav.language')"
-            @click="store.toggleLocale()"
+          <NDropdown
+            trigger="click"
+            :options="[...localeOptions]"
+            @select="(key: string) => store.setLocale(key as Locale)"
           >
-            <Languages class="size-5" />
-          </button>
+            <button
+              type="button"
+              class="grid size-11 place-items-center rounded-full border border-stone-900/10 bg-white/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+              :aria-label="t('nav.language')"
+              :title="t('nav.language')"
+            >
+              <Languages class="size-5" />
+            </button>
+          </NDropdown>
           <button
             type="button"
             class="grid size-11 place-items-center rounded-full border border-stone-900/10 bg-white/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"

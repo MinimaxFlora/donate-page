@@ -7,12 +7,25 @@ const storageKey = 'donate-page-preferences'
 
 const preferencesSchema = z.object({
   theme: z.enum(['light', 'dark']),
-  locale: z.enum(['zh-CN', 'en']),
+  locale: z.enum(['zh-CN', 'zh-TW', 'en', 'ko', 'ja', 'ru', 'fa']),
   amount: amountSchema.nullable(),
   method: z.enum(['wechat', 'alipay']).nullable(),
 })
 
 export type Preferences = z.infer<typeof preferencesSchema>
+
+function detectLocale(): Locale {
+  if (typeof navigator === 'undefined') return 'zh-CN'
+  const lang = navigator.language.toLowerCase()
+  if (lang.startsWith('zh-tw') || lang.startsWith('zh-hk') || lang.startsWith('zh-mo'))
+    return 'zh-TW'
+  if (lang.startsWith('zh')) return 'zh-CN'
+  if (lang.startsWith('ko')) return 'ko'
+  if (lang.startsWith('ja')) return 'ja'
+  if (lang.startsWith('ru')) return 'ru'
+  if (lang.startsWith('fa')) return 'fa'
+  return 'en'
+}
 
 function initialPreferences(): Preferences {
   const fallback: Preferences = {
@@ -20,12 +33,9 @@ function initialPreferences(): Preferences {
       typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
         : 'light',
-    locale:
-      typeof navigator !== 'undefined' && !navigator.language.toLowerCase().startsWith('zh')
-        ? 'en'
-        : 'zh-CN',
+    locale: detectLocale(),
     amount: 18.8,
-    method: null,
+    method: 'alipay',
   }
 
   try {
@@ -54,10 +64,8 @@ export const usePreferencesStore = defineStore('preferences', {
     setLocale(locale: Locale) {
       this.locale = locale
       document.documentElement.lang = locale
+      document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr'
       this.persist()
-    },
-    toggleLocale() {
-      this.setLocale(this.locale === 'zh-CN' ? 'en' : 'zh-CN')
     },
     setAmount(amount: number | null) {
       this.amount = amount === null ? null : amountSchema.parse(amount)

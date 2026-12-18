@@ -14,7 +14,7 @@ export const paymentMethods: PaymentMethod[] = z.array(paymentMethodSchema).pars
 
 export const amountSchema = z
   .number()
-  .min(0.01)
+  .min(1)
   .max(1000)
   .refine((value) => Number(value.toFixed(2)) === value)
 
