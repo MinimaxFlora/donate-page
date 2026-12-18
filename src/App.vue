@@ -56,6 +56,8 @@ watch(
         <span class="ambient-blob ambient-blob--warm" />
         <span class="ambient-blob ambient-blob--violet" />
         <span class="ambient-blob ambient-blob--soft" />
+        <span class="ambient-ring ambient-ring--violet" />
+        <span class="ambient-ring ambient-ring--warm" />
       </div>
       <header
         class="relative z-50 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"

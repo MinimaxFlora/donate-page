@@ -198,68 +198,136 @@ body {
 .ambient-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(64px);
+  filter: blur(48px) saturate(1.25);
   will-change: transform;
 }
 .ambient-blob--warm {
-  width: 34rem;
-  height: 34rem;
-  top: -14rem;
-  inset-inline-start: -8rem;
-  background: radial-gradient(circle, rgb(255 214 165 / 0.5), rgb(255 214 165 / 0) 68%);
-  animation: ambient-drift-a 28s ease-in-out infinite alternate;
+  width: 36rem;
+  height: 36rem;
+  top: -9rem;
+  inset-inline-start: -5rem;
+  background: radial-gradient(
+    circle,
+    rgb(255 138 61 / 0.52) 0%,
+    rgb(255 170 90 / 0.3) 42%,
+    rgb(255 170 90 / 0) 72%
+  );
+  animation: ambient-drift-a 16s ease-in-out infinite alternate;
 }
 .ambient-blob--violet {
-  width: 30rem;
-  height: 30rem;
-  top: 8%;
-  inset-inline-end: -12rem;
-  background: radial-gradient(circle, rgb(223 128 255 / 0.16), rgb(223 128 255 / 0) 68%);
-  animation: ambient-drift-b 36s ease-in-out infinite alternate;
+  width: 32rem;
+  height: 32rem;
+  top: 12%;
+  inset-inline-end: -7rem;
+  background: radial-gradient(
+    circle,
+    rgb(205 102 255 / 0.46) 0%,
+    rgb(223 128 255 / 0.26) 42%,
+    rgb(223 128 255 / 0) 72%
+  );
+  animation: ambient-drift-b 20s ease-in-out infinite alternate;
 }
 .ambient-blob--soft {
-  width: 26rem;
-  height: 26rem;
-  bottom: -14rem;
-  inset-inline-start: 34%;
-  background: radial-gradient(circle, rgb(244 220 190 / 0.42), rgb(244 220 190 / 0) 68%);
-  animation: ambient-drift-c 32s ease-in-out infinite alternate;
+  width: 28rem;
+  height: 28rem;
+  bottom: -9rem;
+  inset-inline-start: 30%;
+  background: radial-gradient(
+    circle,
+    rgb(255 196 64 / 0.5) 0%,
+    rgb(255 214 120 / 0.28) 42%,
+    rgb(255 214 120 / 0) 72%
+  );
+  animation: ambient-drift-c 18s ease-in-out infinite alternate;
 }
 .dark .ambient-blob--warm {
-  background: radial-gradient(circle, rgb(255 190 120 / 0.13), rgb(255 190 120 / 0) 68%);
+  background: radial-gradient(
+    circle,
+    rgb(255 138 61 / 0.3) 0%,
+    rgb(255 170 90 / 0.16) 42%,
+    rgb(255 170 90 / 0) 72%
+  );
 }
 .dark .ambient-blob--violet {
-  background: radial-gradient(circle, rgb(223 128 255 / 0.1), rgb(223 128 255 / 0) 68%);
+  background: radial-gradient(
+    circle,
+    rgb(205 102 255 / 0.3) 0%,
+    rgb(223 128 255 / 0.16) 42%,
+    rgb(223 128 255 / 0) 72%
+  );
 }
 .dark .ambient-blob--soft {
-  background: radial-gradient(circle, rgb(255 220 180 / 0.07), rgb(255 220 180 / 0) 68%);
+  background: radial-gradient(
+    circle,
+    rgb(255 196 64 / 0.22) 0%,
+    rgb(255 214 120 / 0.12) 42%,
+    rgb(255 214 120 / 0) 72%
+  );
+}
+.ambient-ring {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.ambient-ring--violet {
+  width: 22rem;
+  height: 22rem;
+  top: -7rem;
+  inset-inline-end: 9%;
+  border: 1.5px dashed rgb(190 90 240 / 0.4);
+  animation: ambient-spin 46s linear infinite;
+}
+.ambient-ring--warm {
+  width: 15rem;
+  height: 15rem;
+  bottom: -5rem;
+  inset-inline-start: 6%;
+  border: 1.5px solid rgb(245 140 60 / 0.38);
+  animation: ambient-spin-rev 38s linear infinite;
+}
+.dark .ambient-ring--violet {
+  border-color: rgb(210 130 255 / 0.32);
+}
+.dark .ambient-ring--warm {
+  border-color: rgb(255 170 90 / 0.3);
 }
 @keyframes ambient-drift-a {
   from {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(4.5rem, 2.5rem, 0) scale(1.12);
+    transform: translate3d(8rem, 4.5rem, 0) scale(1.18);
   }
 }
 @keyframes ambient-drift-b {
   from {
-    transform: translate3d(0, 0, 0) scale(1.08);
+    transform: translate3d(0, 0, 0) scale(1.12);
   }
   to {
-    transform: translate3d(-4rem, 4rem, 0) scale(0.96);
+    transform: translate3d(-7.5rem, 6rem, 0) scale(0.94);
   }
 }
 @keyframes ambient-drift-c {
   from {
-    transform: translate3d(0, 0, 0) scale(0.98);
+    transform: translate3d(0, 0, 0) scale(0.96);
   }
   to {
-    transform: translate3d(-3rem, -3.5rem, 0) scale(1.1);
+    transform: translate3d(-6rem, -5.5rem, 0) scale(1.16);
+  }
+}
+@keyframes ambient-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ambient-spin-rev {
+  to {
+    transform: rotate(-360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ambient-blob {
+  .ambient-blob,
+  .ambient-ring {
     animation: none;
   }
 }
