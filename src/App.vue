@@ -11,16 +11,15 @@ const store = usePreferencesStore()
 
 const themeOverrides: GlobalThemeOverrides = {
   common: {
-    primaryColor: '#b8912f',
-    primaryColorHover: '#c9a45c',
-    primaryColorPressed: '#9a7a24',
-    primaryColorSuppl: '#c9a45c',
-    borderRadius: '14px',
+    primaryColor: '#171717',
+    primaryColorHover: '#404040',
+    primaryColorPressed: '#000000',
+    primaryColorSuppl: '#171717',
+    borderRadius: '2px',
     fontFamily:
       'Inter, ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
   },
-  Button: { borderRadiusMedium: '999px', borderRadiusLarge: '999px' },
-  Card: { borderRadius: '28px' },
+  Button: { borderRadiusMedium: '2px', borderRadiusLarge: '2px' },
 }
 const { t, locale } = useI18n()
 
@@ -44,23 +43,8 @@ watch(
     :theme="store.theme === 'dark' ? darkTheme : null"
     :theme-overrides="themeOverrides"
   >
-    <div class="grain relative min-h-dvh overflow-x-clip">
-      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div
-          class="absolute -top-40 left-1/2 h-[34rem] w-[54rem] -translate-x-1/2 rounded-full bg-gold/25 blur-3xl dark:bg-gold/10"
-        />
-        <div
-          class="absolute top-1/3 -right-40 size-[28rem] rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-400/5"
-        />
-        <div
-          class="absolute bottom-0 -left-40 size-[28rem] rounded-full bg-sky-400/15 blur-3xl dark:bg-sky-400/5"
-        />
-        <div
-          class="absolute inset-0 bg-[linear-gradient(to_right,rgba(120,113,108,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(120,113,108,0.07)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
-        />
-      </div>
-
-      <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+    <div class="relative min-h-dvh">
+      <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <RouterLink to="/" class="group flex items-center gap-3">
           <img
             :src="'logo.svg'"
@@ -69,9 +53,7 @@ watch(
           />
           <span class="leading-tight">
             <span class="block font-bold tracking-tight">{{ t('nav.brand') }}</span>
-            <span
-              class="block text-xs tracking-[0.22em] text-stone-500 uppercase dark:text-stone-400"
-            >
+            <span class="block text-xs tracking-[0.22em] opacity-50 uppercase">
               {{ t('nav.support') }}
             </span>
           </span>
@@ -85,7 +67,7 @@ watch(
           >
             <button
               type="button"
-              class="grid size-11 place-items-center rounded-full border border-stone-900/10 bg-white/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+              class="grid size-11 place-items-center border border-current/20 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
               :aria-label="t('nav.language')"
               :title="t('nav.language')"
             >
@@ -94,7 +76,7 @@ watch(
           </NDropdown>
           <button
             type="button"
-            class="grid size-11 place-items-center rounded-full border border-stone-900/10 bg-white/60 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+            class="grid size-11 place-items-center border border-current/20 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
             :aria-label="t('nav.theme')"
             :title="t('nav.theme')"
             @click="store.toggleTheme()"
@@ -106,7 +88,7 @@ watch(
             href="https://github.com/MinimaxFlora"
             target="_blank"
             rel="noreferrer"
-            class="hidden items-center gap-2 rounded-full bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-stone-800 sm:inline-flex dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+            class="hidden items-center gap-2 bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 sm:inline-flex dark:bg-white dark:text-neutral-950"
           >
             <Github class="size-4" />
             {{ t('nav.github') }}
@@ -116,13 +98,13 @@ watch(
 
       <RouterView />
 
-      <footer class="mx-auto w-full max-w-7xl px-5 pt-10 pb-10 sm:px-8">
+      <footer class="mx-auto w-full max-w-6xl px-5 pt-10 pb-10 sm:px-8">
         <div
-          class="flex flex-col items-center justify-between gap-3 border-t border-stone-900/10 pt-7 text-sm text-stone-500 sm:flex-row dark:border-white/10 dark:text-stone-400"
+          class="flex flex-col items-center justify-between gap-3 border-t border-current/15 pt-7 text-sm opacity-50 sm:flex-row dark:border-white/10"
         >
           <p>© {{ new Date().getFullYear() }} MinimaxFlora</p>
           <p class="inline-flex items-center gap-2">
-            <Heart class="size-4 fill-rose-500 text-rose-500" />
+            <Heart class="size-4" />
             {{ t('footer') }}
           </p>
         </div>

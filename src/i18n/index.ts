@@ -44,6 +44,7 @@ export const messages = {
       close: '知道了',
       wechat: '微信支付',
       alipay: '支付宝',
+      usdt: '泰达币 USDT',
     },
     purpose: {
       title: '赞助会用在哪里',
@@ -107,6 +108,7 @@ export const messages = {
       close: '知道了',
       wechat: '微信支付',
       alipay: '支付寶',
+      usdt: '泰達幣 USDT',
     },
     purpose: {
       title: '贊助會用在哪裡',
@@ -170,6 +172,7 @@ export const messages = {
       close: 'OK',
       wechat: 'WeChat Pay',
       alipay: 'Alipay',
+      usdt: 'Tether (USDT)',
     },
     purpose: {
       title: 'Where your support goes',
@@ -233,6 +236,7 @@ export const messages = {
       close: '확인',
       wechat: '위챗페이',
       alipay: '알리페이',
+      usdt: '테더 (USDT)',
     },
     purpose: {
       title: '후원금 사용처',
@@ -296,6 +300,7 @@ export const messages = {
       close: 'OK',
       wechat: 'WeChat Pay',
       alipay: 'Alipay',
+      usdt: 'テザー (USDT)',
     },
     purpose: {
       title: '支援の使い道',
@@ -360,6 +365,7 @@ export const messages = {
       close: 'Понятно',
       wechat: 'WeChat Pay',
       alipay: 'Alipay',
+      usdt: 'Tether (USDT)',
     },
     purpose: {
       title: 'Куда идёт поддержка',
@@ -424,6 +430,7 @@ export const messages = {
       close: 'باشه',
       wechat: 'WeChat Pay',
       alipay: 'Alipay',
+      usdt: 'تتر (USDT)',
     },
     purpose: {
       title: 'حمایت شما کجا مصرف می‌شود',

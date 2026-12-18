@@ -18,7 +18,7 @@ function flatten(value: unknown, prefix = ''): string[] {
 
 describe('donate config', () => {
   it('keeps both payment methods valid', () => {
-    expect(paymentMethods.map((method) => method.id)).toEqual(['wechat', 'alipay'])
+    expect(paymentMethods.map((method) => method.id)).toEqual(['wechat', 'alipay', 'usdt'])
     expect(paymentMethods.every((method) => paymentMethodSchema.safeParse(method).success)).toBe(
       true,
     )

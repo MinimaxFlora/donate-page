@@ -1,15 +1,17 @@
 import { z } from 'zod'
 
 export const paymentMethodSchema = z.object({
-  id: z.enum(['wechat', 'alipay']),
+  id: z.enum(['wechat', 'alipay', 'usdt']),
+  apiType: z.enum(['wxpay', 'alipay', 'usdt']),
   accent: z.string().regex(/^#[0-9a-f]{6}$/i),
 })
 
 export type PaymentMethod = z.infer<typeof paymentMethodSchema>
 
 export const paymentMethods: PaymentMethod[] = z.array(paymentMethodSchema).parse([
-  { id: 'wechat', accent: '#07c160' },
-  { id: 'alipay', accent: '#1677ff' },
+  { id: 'wechat', apiType: 'wxpay', accent: '#07c160' },
+  { id: 'alipay', apiType: 'alipay', accent: '#1677ff' },
+  { id: 'usdt', apiType: 'usdt', accent: '#26a17b' },
 ])
 
 export const amountSchema = z

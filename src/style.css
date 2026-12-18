@@ -8,9 +8,9 @@
     'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-display: 'Noto Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
   --color-ink: #0c0a09;
-  --color-paper: #f7f3ea;
-  --color-gold: #c9a45c;
-  --color-gold-light: #e7c873;
+  --color-paper: #fafaf8;
+  --color-gold: #171717;
+  --color-gold-light: #d4d4d4;
 }
 
 html {
@@ -23,18 +23,8 @@ body {
 }
 
 ::selection {
-  background: #e7c873;
-  color: #0c0a09;
-}
-
-.grain::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: #171717;
+  color: #ffffff;
 }
 
 .text-balance {

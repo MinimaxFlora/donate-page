@@ -9,7 +9,7 @@ const preferencesSchema = z.object({
   theme: z.enum(['light', 'dark']),
   locale: z.enum(['zh-CN', 'zh-TW', 'en', 'ko', 'ja', 'ru', 'fa']),
   amount: amountSchema.nullable(),
-  method: z.enum(['wechat', 'alipay']).nullable(),
+  method: z.enum(['wechat', 'alipay', 'usdt']).nullable(),
 })
 
 export type Preferences = z.infer<typeof preferencesSchema>

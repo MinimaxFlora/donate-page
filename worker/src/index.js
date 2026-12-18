@@ -1,6 +1,6 @@
 // 易支付 V2 (RSA) — https://www.ezfp.cn/doc/index.html
 // V1 MD5 (submit.php/mapi.php) is intentionally not supported here.
-const TYPES = { wechat: 'wxpay', alipay: 'alipay' }
+const TYPES = { wechat: 'wxpay', wxpay: 'wxpay', alipay: 'alipay', usdt: 'usdt' }
 const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }
 
 export function canonicalParams(params) {
