@@ -77,10 +77,31 @@ body {
   }
 }
 
+.amount-custom,
 .amount-custom .n-input {
-  height: 100%;
-  min-height: 3.25rem;
+  height: 3.25rem;
+}
+.amount-custom .n-input {
   border-radius: 1rem;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.amount-custom .n-input__input,
+.amount-custom .n-input__input-el {
+  height: 100%;
+}
+.amount-custom .n-input__input-el {
+  padding: 0;
+  text-align: center;
+  line-height: 3.25rem;
+}
+.amount-custom .n-input__prefix,
+.amount-custom .n-input__suffix {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1;
 }
 
 .amount-selected {

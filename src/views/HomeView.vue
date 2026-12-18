@@ -87,18 +87,15 @@ async function pay() {
       <div
         class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-6 dark:border-white/10 dark:bg-neutral-900"
       >
-        <div class="flex items-baseline justify-between">
-          <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
-            {{ t('checkout.amount') }}
-          </h2>
-          <span class="text-xs tabular-nums opacity-40">01</span>
-        </div>
-        <div class="mt-4 grid grid-cols-3 gap-2.5">
+        <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
+          {{ t('checkout.amount') }}
+        </h2>
+        <div class="mt-4 grid auto-rows-[3.25rem] grid-cols-3 gap-2.5">
           <button
             v-for="amount in suggestedAmounts"
             :key="amount"
             type="button"
-            class="rounded-2xl border px-2 py-3.5 text-base font-semibold tabular-nums transition-colors"
+            class="h-full rounded-2xl border px-2 text-base font-semibold tabular-nums transition-colors"
             :class="
               store.amount === amount && custom === null
                 ? 'amount-selected'
@@ -126,12 +123,9 @@ async function pay() {
           <p v-if="invalid" class="mt-2 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
         </div>
 
-        <div class="mt-5 flex items-baseline justify-between">
-          <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
-            {{ t('checkout.method') }}
-          </h2>
-          <span class="text-xs tabular-nums opacity-40">02</span>
-        </div>
+        <h2 class="mt-5 text-sm font-semibold tracking-[0.18em] uppercase">
+          {{ t('checkout.method') }}
+        </h2>
         <div class="mt-4 space-y-2" role="radiogroup" :aria-label="t('checkout.method')">
           <button
             v-for="item in paymentMethods"

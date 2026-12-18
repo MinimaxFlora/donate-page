@@ -94,13 +94,20 @@ watch(
 
       <div class="min-h-0 flex-1 overflow-hidden"><RouterView /></div>
 
-      <footer class="mx-auto w-full max-w-6xl shrink-0 px-5 pb-3 sm:px-8">
+      <footer class="mx-auto w-full max-w-6xl shrink-0 px-5 pb-4 sm:px-8">
         <div
-          class="flex items-center justify-between gap-3 border-t border-current/15 pt-3 text-xs opacity-50"
+          class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-stone-900/10 pt-4 dark:border-white/10"
         >
-          <img src="/logo.svg" alt="" class="size-5 opacity-80" />
-          <p class="inline-flex items-center gap-2">
-            <Heart class="size-4" />
+          <span class="inline-flex items-center gap-2.5">
+            <img src="/logo.svg" alt="" class="size-6" />
+            <span class="text-sm font-semibold tracking-[0.14em]">{{ t('footerBrand') }}</span>
+            <span class="hidden h-3 w-px bg-stone-900/20 sm:block dark:bg-white/20" />
+            <span class="hidden text-xs tracking-[0.18em] uppercase opacity-45 sm:block">
+              MinimaxFlora
+            </span>
+          </span>
+          <p class="inline-flex items-center gap-2 text-xs tracking-wide opacity-55">
+            <Heart class="size-3.5 shrink-0" />
             {{ t('footer') }}
           </p>
         </div>

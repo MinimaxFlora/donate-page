@@ -55,6 +55,7 @@ export default {
     github: 'مشاهده GitHub',
   },
   footer: 'با دقت نگهداری می‌شود · ممنون از همه حامیان',
+  footerBrand: 'حمایت از نویسنده',
   notFound: {
     title: 'صفحه پیدا نشد',
     back: 'بازگشت به خانه',

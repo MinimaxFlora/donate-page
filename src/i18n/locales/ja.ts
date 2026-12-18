@@ -54,6 +54,7 @@ export default {
     github: 'GitHub を見る',
   },
   footer: '心を込めて保守しています · すべての支援者に感謝',
+  footerBrand: '作者を支援',
   notFound: {
     title: 'ページが見つかりません',
     back: 'ホームへ',

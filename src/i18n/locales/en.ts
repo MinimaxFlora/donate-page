@@ -54,6 +54,7 @@ export default {
     github: 'Visit GitHub',
   },
   footer: 'Maintained with care · Thank you to every supporter',
+  footerBrand: 'Support the author',
   notFound: {
     title: 'Page not found',
     back: 'Back home',

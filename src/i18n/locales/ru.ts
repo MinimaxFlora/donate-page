@@ -55,6 +55,7 @@ export default {
     github: 'Открыть GitHub',
   },
   footer: 'Сопровождается с заботой · Спасибо каждому',
+  footerBrand: 'Поддержать автора',
   notFound: {
     title: 'Страница не найдена',
     back: 'На главную',

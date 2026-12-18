@@ -54,6 +54,7 @@ export default {
     github: '去 GitHub 看看',
   },
   footer: '用心維護開源 · 感謝每一位支持者',
+  footerBrand: '打賞作者',
   notFound: {
     title: '頁面不存在',
     back: '回到首頁',
