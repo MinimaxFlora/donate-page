@@ -40,11 +40,9 @@ test('shows upstream error in a dialog, not red text', async ({ page }) => {
 
 test('switches among seven languages and theme', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '语言' }).click()
-  await page.getByText('English', { exact: true }).click()
+  await page.getByRole('button', { name: 'English', exact: true }).click()
   await expect(page.getByRole('heading', { name: /Keep open source/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Language' }).click()
-  await page.getByText('فارسی', { exact: true }).click()
+  await page.getByRole('button', { name: 'فارسی', exact: true }).click()
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   await page.getByRole('button', { name: /تغییر پوسته/ }).click()
   await expect(page.locator('html')).toHaveClass(/dark|light/)

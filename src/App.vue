@@ -17,7 +17,7 @@ const themeOverrides: GlobalThemeOverrides = {
     primaryColorSuppl: '#171717',
     borderRadius: '2px',
     fontFamily:
-      'Inter, ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+      '"Google Sans", ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
   },
   Button: { borderRadiusMedium: '2px', borderRadiusLarge: '2px' },
 }
