@@ -58,7 +58,7 @@ watch(
         <span class="ambient-blob ambient-blob--soft" />
       </div>
       <header
-        class="relative z-10 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
+        class="relative z-50 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
       >
         <RouterLink to="/" class="inline-flex items-center gap-2.5" aria-label="Home">
           <img src="/logo.svg" alt="" class="size-9" />
