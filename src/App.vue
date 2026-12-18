@@ -4,6 +4,7 @@ import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
+import ParticleBackground from '@/components/ParticleBackground.vue'
 import { localeOptions, type Locale } from '@/i18n'
 import { usePreferencesStore } from '@/stores/preferences'
 
@@ -52,13 +53,7 @@ watch(
     :theme-overrides="themeOverrides"
   >
     <div class="relative flex h-dvh flex-col overflow-hidden">
-      <div class="ambient-bg" aria-hidden="true">
-        <span class="ambient-blob ambient-blob--warm" />
-        <span class="ambient-blob ambient-blob--violet" />
-        <span class="ambient-blob ambient-blob--soft" />
-        <span class="ambient-ring ambient-ring--violet" />
-        <span class="ambient-ring ambient-ring--warm" />
-      </div>
+      <ParticleBackground />
       <header
         class="relative z-50 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
       >

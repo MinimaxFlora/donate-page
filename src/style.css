@@ -188,146 +188,20 @@ body {
   }
 }
 
-.ambient-bg {
+.particle-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  background:
+    radial-gradient(36rem 28rem at 8% 0%, rgb(255 170 90 / 0.22), transparent 70%),
+    radial-gradient(32rem 26rem at 96% 18%, rgb(223 128 255 / 0.2), transparent 70%),
+    radial-gradient(28rem 22rem at 45% 108%, rgb(255 214 120 / 0.2), transparent 70%);
 }
-.ambient-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(48px) saturate(1.25);
-  will-change: transform;
-}
-.ambient-blob--warm {
-  width: 36rem;
-  height: 36rem;
-  top: -9rem;
-  inset-inline-start: -5rem;
-  background: radial-gradient(
-    circle,
-    rgb(255 138 61 / 0.52) 0%,
-    rgb(255 170 90 / 0.3) 42%,
-    rgb(255 170 90 / 0) 72%
-  );
-  animation: ambient-drift-a 16s ease-in-out infinite alternate;
-}
-.ambient-blob--violet {
-  width: 32rem;
-  height: 32rem;
-  top: 12%;
-  inset-inline-end: -7rem;
-  background: radial-gradient(
-    circle,
-    rgb(205 102 255 / 0.46) 0%,
-    rgb(223 128 255 / 0.26) 42%,
-    rgb(223 128 255 / 0) 72%
-  );
-  animation: ambient-drift-b 20s ease-in-out infinite alternate;
-}
-.ambient-blob--soft {
-  width: 28rem;
-  height: 28rem;
-  bottom: -9rem;
-  inset-inline-start: 30%;
-  background: radial-gradient(
-    circle,
-    rgb(255 196 64 / 0.5) 0%,
-    rgb(255 214 120 / 0.28) 42%,
-    rgb(255 214 120 / 0) 72%
-  );
-  animation: ambient-drift-c 18s ease-in-out infinite alternate;
-}
-.dark .ambient-blob--warm {
-  background: radial-gradient(
-    circle,
-    rgb(255 138 61 / 0.3) 0%,
-    rgb(255 170 90 / 0.16) 42%,
-    rgb(255 170 90 / 0) 72%
-  );
-}
-.dark .ambient-blob--violet {
-  background: radial-gradient(
-    circle,
-    rgb(205 102 255 / 0.3) 0%,
-    rgb(223 128 255 / 0.16) 42%,
-    rgb(223 128 255 / 0) 72%
-  );
-}
-.dark .ambient-blob--soft {
-  background: radial-gradient(
-    circle,
-    rgb(255 196 64 / 0.22) 0%,
-    rgb(255 214 120 / 0.12) 42%,
-    rgb(255 214 120 / 0) 72%
-  );
-}
-.ambient-ring {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.ambient-ring--violet {
-  width: 22rem;
-  height: 22rem;
-  top: -7rem;
-  inset-inline-end: 9%;
-  border: 1.5px dashed rgb(190 90 240 / 0.4);
-  animation: ambient-spin 46s linear infinite;
-}
-.ambient-ring--warm {
-  width: 15rem;
-  height: 15rem;
-  bottom: -5rem;
-  inset-inline-start: 6%;
-  border: 1.5px solid rgb(245 140 60 / 0.38);
-  animation: ambient-spin-rev 38s linear infinite;
-}
-.dark .ambient-ring--violet {
-  border-color: rgb(210 130 255 / 0.32);
-}
-.dark .ambient-ring--warm {
-  border-color: rgb(255 170 90 / 0.3);
-}
-@keyframes ambient-drift-a {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(8rem, 4.5rem, 0) scale(1.18);
-  }
-}
-@keyframes ambient-drift-b {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.12);
-  }
-  to {
-    transform: translate3d(-7.5rem, 6rem, 0) scale(0.94);
-  }
-}
-@keyframes ambient-drift-c {
-  from {
-    transform: translate3d(0, 0, 0) scale(0.96);
-  }
-  to {
-    transform: translate3d(-6rem, -5.5rem, 0) scale(1.16);
-  }
-}
-@keyframes ambient-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes ambient-spin-rev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ambient-blob,
-  .ambient-ring {
-    animation: none;
-  }
+.dark .particle-bg {
+  background:
+    radial-gradient(36rem 28rem at 8% 0%, rgb(255 138 61 / 0.14), transparent 70%),
+    radial-gradient(32rem 26rem at 96% 18%, rgb(205 102 255 / 0.14), transparent 70%);
 }

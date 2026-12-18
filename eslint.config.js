@@ -29,6 +29,8 @@ export default tseslint.config(
         localStorage: 'readonly',
         navigator: 'readonly',
         KeyboardEvent: 'readonly',
+        HTMLCanvasElement: 'readonly',
+        MouseEvent: 'readonly',
         fetch: 'readonly',
         Buffer: 'readonly',
         Response: 'readonly',

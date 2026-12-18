@@ -34,7 +34,7 @@ function initialPreferences(): Preferences {
         ? 'dark'
         : 'light',
     locale: detectLocale(),
-    amount: 18.8,
+    amount: 6.66,
     method: 'alipay',
   }
 
