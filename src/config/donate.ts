@@ -20,7 +20,7 @@ export const amountSchema = z
   .max(1000)
   .refine((value) => Number(value.toFixed(2)) === value)
 
-export const suggestedAmounts = [6.66, 9.9, 18.8, 28.8, 66.6, 99.9] as const
+export const suggestedAmounts = [6.66, 9.9, 28.8, 66.6, 99.9] as const
 
 export const payApiBase = (
   import.meta.env.VITE_PAY_API_BASE || 'https://pay-api.tatalvpai.vip'

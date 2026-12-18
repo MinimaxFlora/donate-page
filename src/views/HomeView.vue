@@ -98,23 +98,21 @@ async function pay() {
             v-for="amount in suggestedAmounts"
             :key="amount"
             type="button"
-            class="rounded-2xl border border-stone-200 bg-stone-50 px-2 py-4 text-base font-semibold tabular-nums transition-colors dark:border-white/10 dark:bg-white/5"
+            class="rounded-2xl border px-2 py-4 text-base font-semibold tabular-nums transition-colors"
             :class="
               store.amount === amount && custom === null
                 ? 'border-neutral-950 bg-neutral-950 text-white dark:border-white dark:bg-white dark:text-neutral-950'
-                : 'hover:border-stone-400 hover:bg-white dark:hover:bg-white/10'
+                : 'border-stone-200 bg-stone-50 hover:border-stone-400 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10'
             "
             @click="chooseAmount(amount)"
           >
             ¥{{ amount.toFixed(2) }}
           </button>
-        </div>
-        <div class="mt-4">
           <label class="sr-only" for="custom-amount">{{ t('checkout.custom') }}</label>
           <NInputNumber
             id="custom-amount"
             v-model:value="custom"
-            class="w-full"
+            class="amount-custom h-full w-full"
             :min="1"
             :max="1000"
             :precision="2"
