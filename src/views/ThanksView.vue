@@ -16,7 +16,6 @@ const { t } = useI18n()
       :transition="{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }"
       class="grid size-24 place-items-center rounded-[2rem] bg-stone-950 text-gold-light shadow-2xl dark:bg-gold-light dark:text-stone-950"
     >
-      <img :src="'logo.svg'" alt="" class="size-16" />
     </Motion>
     <h1 class="font-display mt-10 text-6xl font-semibold tracking-tight">
       {{ t('thanks.title') }}

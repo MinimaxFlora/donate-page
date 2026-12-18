@@ -67,8 +67,7 @@ async function pay() {
   <main class="mx-auto w-full max-w-6xl px-5 sm:px-8">
     <section class="grid gap-14 pt-8 pb-24 lg:grid-cols-[1fr_30rem] lg:gap-20 lg:pt-14">
       <div>
-        <img :src="'logo.svg'" alt="MinimaxFlora" class="size-20" />
-        <p class="mt-10 text-xs font-semibold tracking-[0.32em] uppercase opacity-50">
+        <p class="text-xs font-semibold tracking-[0.32em] uppercase opacity-50">
           {{ t('hero.badge') }}
         </p>
         <h1 class="font-display mt-5 max-w-xl text-5xl leading-[1.12] font-semibold sm:text-6xl">
@@ -88,23 +87,25 @@ async function pay() {
         <p class="mt-8 max-w-lg text-xs leading-6 opacity-50">{{ t('hero.note') }}</p>
       </div>
 
-      <div class="h-fit border border-current/20 bg-white p-7 sm:p-9 dark:bg-neutral-950">
+      <div
+        class="h-fit rounded-[1.75rem] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_-32px_rgba(60,45,20,0.35)] sm:p-9 dark:border-white/10 dark:bg-neutral-900"
+      >
         <div class="flex items-baseline justify-between">
           <h2 class="text-sm font-semibold tracking-[0.18em] uppercase">
             {{ t('checkout.amount') }}
           </h2>
           <span class="text-xs tabular-nums opacity-40">01</span>
         </div>
-        <div class="mt-6 grid grid-cols-3 gap-px border border-current/15 bg-current/15">
+        <div class="mt-6 grid grid-cols-3 gap-2.5">
           <button
             v-for="amount in suggestedAmounts"
             :key="amount"
             type="button"
-            class="bg-white px-2 py-4 text-base font-semibold tabular-nums transition-colors dark:bg-neutral-950"
+            class="rounded-2xl border border-stone-200 bg-stone-50 px-2 py-4 text-base font-semibold tabular-nums transition-colors dark:border-white/10 dark:bg-white/5"
             :class="
               store.amount === amount && custom === null
-                ? 'bg-neutral-950 text-white dark:bg-white dark:text-neutral-950'
-                : 'hover:bg-neutral-100 dark:hover:bg-neutral-900'
+                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-white dark:bg-white dark:text-neutral-950'
+                : 'hover:border-stone-400 hover:bg-white dark:hover:bg-white/10'
             "
             @click="chooseAmount(amount)"
           >
@@ -136,19 +137,19 @@ async function pay() {
           </h2>
           <span class="text-xs tabular-nums opacity-40">02</span>
         </div>
-        <div
-          class="mt-6 border-t border-current/15"
-          role="radiogroup"
-          :aria-label="t('checkout.method')"
-        >
+        <div class="mt-6 space-y-2.5" role="radiogroup" :aria-label="t('checkout.method')">
           <button
             v-for="item in paymentMethods"
             :key="item.id"
             type="button"
             role="radio"
             :aria-checked="method.id === item.id"
-            class="flex w-full items-center gap-4 border-b border-current/15 py-4 text-start transition-opacity"
-            :class="method.id === item.id ? '' : 'opacity-55 hover:opacity-100'"
+            class="flex w-full items-center gap-4 rounded-2xl border px-4 py-3.5 text-start transition-colors"
+            :class="
+              method.id === item.id
+                ? 'border-neutral-950 bg-stone-50 dark:border-white dark:bg-white/5'
+                : 'border-stone-200 opacity-70 hover:border-stone-400 hover:opacity-100 dark:border-white/10'
+            "
             @click="store.setMethod(item.id)"
           >
             <span
@@ -170,7 +171,7 @@ async function pay() {
         </div>
         <button
           type="button"
-          class="mt-6 flex w-full items-center justify-center gap-2 bg-neutral-950 py-4 font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-30 dark:bg-white dark:text-neutral-950"
+          class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 py-4 font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-30 dark:bg-white dark:text-neutral-950"
           :disabled="!store.amount || paying"
           @click="pay"
         >

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Github, Heart, Languages, Moon, Sun } from 'lucide-vue-next'
-import { darkTheme, NConfigProvider, NDropdown, type GlobalThemeOverrides } from 'naive-ui'
+import { Github, Heart, Moon, Sun } from 'lucide-vue-next'
+import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
@@ -46,11 +46,6 @@ watch(
     <div class="relative min-h-dvh">
       <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <RouterLink to="/" class="group flex items-center gap-3">
-          <img
-            :src="'logo.svg'"
-            alt=""
-            class="size-11 transition duration-500 group-hover:-rotate-6"
-          />
           <span class="leading-tight">
             <span class="block font-bold tracking-tight">{{ t('nav.brand') }}</span>
             <span class="block text-xs tracking-[0.22em] opacity-50 uppercase">
@@ -60,23 +55,9 @@ watch(
         </RouterLink>
 
         <nav class="flex items-center gap-1.5">
-          <NDropdown
-            trigger="click"
-            :options="[...localeOptions]"
-            @select="(key: string) => store.setLocale(key as Locale)"
-          >
-            <button
-              type="button"
-              class="grid size-11 place-items-center border border-current/20 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
-              :aria-label="t('nav.language')"
-              :title="t('nav.language')"
-            >
-              <Languages class="size-5" />
-            </button>
-          </NDropdown>
           <button
             type="button"
-            class="grid size-11 place-items-center border border-current/20 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
+            class="grid size-10 place-items-center rounded-full border border-stone-300/80 bg-white/70 dark:border-white/15 dark:bg-white/5 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
             :aria-label="t('nav.theme')"
             :title="t('nav.theme')"
             @click="store.toggleTheme()"
@@ -88,13 +69,35 @@ watch(
             href="https://github.com/MinimaxFlora"
             target="_blank"
             rel="noreferrer"
-            class="hidden items-center gap-2 bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 sm:inline-flex dark:bg-white dark:text-neutral-950"
+            class="hidden items-center gap-2 rounded-full bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 sm:inline-flex dark:bg-white dark:text-neutral-950"
           >
             <Github class="size-4" />
             {{ t('nav.github') }}
           </a>
         </nav>
       </header>
+
+      <div
+        class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-1.5 px-5 sm:px-8"
+        role="group"
+        :aria-label="t('nav.language')"
+      >
+        <button
+          v-for="option in localeOptions"
+          :key="option.key"
+          type="button"
+          class="rounded-full px-3 py-1.5 text-[13px] transition-colors"
+          :class="
+            store.locale === option.key
+              ? 'bg-neutral-950 font-semibold text-white dark:bg-white dark:text-neutral-950'
+              : 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white'
+          "
+          :aria-pressed="store.locale === option.key"
+          @click="store.setLocale(option.key as Locale)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
 
       <RouterView />
 
