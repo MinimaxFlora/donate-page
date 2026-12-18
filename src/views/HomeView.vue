@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, Check } from 'lucide-vue-next'
-import { NInputNumber, NModal } from 'naive-ui'
+import { NInput, NModal } from 'naive-ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
@@ -16,7 +16,12 @@ import { usePreferencesStore } from '@/stores/preferences'
 
 const { t } = useI18n()
 const store = usePreferencesStore()
-const custom = ref<number | null>(null)
+const customText = ref('')
+const custom = computed<number | null>(() => {
+  const value = Number(customText.value)
+  return customText.value.trim() !== '' && Number.isFinite(value) ? value : null
+})
+const customMode = ref(false)
 const invalid = ref(false)
 const paying = ref(false)
 const showError = ref(false)
@@ -25,25 +30,40 @@ const method = computed<PaymentMethod>(
   () => paymentMethods.find((item) => item.id === store.method) ?? paymentMethods[1]!,
 )
 
+const displayAmount = computed(() => (customMode.value ? (custom.value ?? 0) : (store.amount ?? 0)))
+const canPay = computed(
+  () =>
+    !paying.value &&
+    (customMode.value ? amountSchema.safeParse(custom.value).success : Boolean(store.amount)),
+)
+
 function chooseAmount(amount: number) {
   invalid.value = false
-  custom.value = null
+  customText.value = ''
+  customMode.value = false
   store.setAmount(amount)
 }
 function applyCustom() {
+  customMode.value = true
   const parsed = amountSchema.safeParse(custom.value)
-  invalid.value = !parsed.success
+  invalid.value = custom.value !== null && !parsed.success
   if (parsed.success) store.setAmount(parsed.data)
+}
+function onCustomInput(value: string) {
+  customText.value = value.replace(/[^0-9.]/g, '')
+  applyCustom()
 }
 
 async function pay() {
-  if (!store.amount || paying.value) return
+  if (!canPay.value) return
+  const amount = customMode.value ? amountSchema.parse(custom.value) : store.amount!
+  store.setAmount(amount)
   paying.value = true
   try {
     const response = await fetch(`${payApiBase}/api/orders`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ amount: store.amount, type: method.value.apiType }),
+      body: JSON.stringify({ amount, type: method.value.apiType }),
     })
     const data: unknown = await response.json().catch(() => null)
     if (!response.ok) {
@@ -97,7 +117,7 @@ async function pay() {
             type="button"
             class="h-full rounded-2xl border px-2 text-base font-semibold tabular-nums transition-colors"
             :class="
-              store.amount === amount && custom === null
+              store.amount === amount && !customMode
                 ? 'amount-selected'
                 : 'border-stone-200 bg-stone-50 hover:border-stone-400 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10'
             "
@@ -106,18 +126,16 @@ async function pay() {
             ¥{{ amount.toFixed(2) }}
           </button>
           <label class="sr-only" for="custom-amount">{{ t('checkout.custom') }}</label>
-          <NInputNumber
+          <NInput
             id="custom-amount"
-            v-model:value="custom"
+            :value="customText"
             class="amount-custom h-full w-full"
-            :min="1"
-            :max="1000"
-            :precision="2"
-            :show-button="false"
+            :class="{ 'amount-custom--active': customMode }"
+            inputmode="decimal"
             :placeholder="t('checkout.placeholder')"
-            @update:value="applyCustom"
-          >
-          </NInputNumber>
+            @focus="customMode = true"
+            @update:value="onCustomInput"
+          />
           <p v-if="invalid" class="col-span-3 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
         </div>
 
@@ -152,14 +170,17 @@ async function pay() {
 
         <div class="mt-4 flex items-baseline justify-between">
           <span class="text-sm opacity-60">{{ t('checkout.total') }}</span>
-          <span class="font-display text-3xl font-semibold tabular-nums">
-            ¥{{ (store.amount ?? 0).toFixed(2) }}
+          <span
+            :key="displayAmount"
+            class="total-pop font-display text-3xl font-semibold tabular-nums"
+          >
+            ¥{{ displayAmount.toFixed(2) }}
           </span>
         </div>
         <button
           type="button"
           class="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 py-3.5 font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-30 dark:bg-white dark:text-neutral-950"
-          :disabled="!store.amount || paying"
+          :disabled="!canPay"
           @click="pay"
         >
           {{ paying ? t('checkout.redirecting') : t('checkout.pay') }}
