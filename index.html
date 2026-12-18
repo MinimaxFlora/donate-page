@@ -1,113 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>赞助支持 · Donate</title>
-  <meta name="description" content="感谢您的支持，您的每一份心意都是持续维护开源项目的动力。支持微信支付 / 支付宝。">
-  <meta property="og:title" content="赞助支持 · Donate">
-  <meta property="og:description" content="感谢您的支持，您的每一份心意都是持续维护开源项目的动力。">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%92%9B%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-
-  <!-- 背景装饰 -->
-  <div class="bg-decoration" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <main class="page">
-
-    <!-- Hero -->
-    <header class="hero">
-      <span class="hero-badge">💛 赞助支持</span>
-      <h1 class="hero-title">感谢您的支持</h1>
-      <p class="hero-subtitle">
-        您的每一份心意，都是项目持续维护与迭代的动力。<br class="hide-mobile">
-        所有赞助将用于服务器、开发与测试设备等开源开销。
-      </p>
-    </header>
-
-    <!-- 打赏卡片 -->
-    <section class="donate-section" aria-label="打赏方式">
-      <div class="donate-grid">
-
-        <!-- 微信 -->
-        <article class="donate-card" data-target="wechat">
-          <div class="card-brand wechat">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.403-2.429.736-4.563 2.712-5.598 1.444-.755 3.25-.934 4.824-.67-.804-3.533-4.16-6.154-8.487-6.154zm-3.27 5.757c-.617 0-1.117-.502-1.117-1.118 0-.616.5-1.117 1.117-1.117.618 0 1.118.5 1.118 1.117 0 .616-.5 1.118-1.118 1.118zm6.54 0c-.617 0-1.117-.502-1.117-1.118 0-.616.5-1.117 1.117-1.117.618 0 1.118.5 1.118 1.117 0 .616-.5 1.118-1.118 1.118z"/>
-              <path d="M24 14.466c0-3.372-3.203-6.106-7.152-6.106-3.95 0-7.152 2.734-7.152 6.106 0 3.373 3.202 6.106 7.152 6.106a8.46 8.46 0 0 0 2.401-.339.735.735 0 0 1 .607.083l1.613.943a.295.295 0 0 0 .386-.043.295.295 0 0 0 .085-.209v-.252l-.33-1.252a.513.513 0 0 1 .182-.56C23.063 18.256 24 16.436 24 14.466zm-9.516-1.11c-.521 0-.943-.423-.943-.943 0-.521.422-.943.943-.943s.943.422.943.943c0 .52-.422.943-.943.943zm4.728 0c-.521 0-.943-.423-.943-.943 0-.521.422-.943.943-.943s.943.422.943.943c0 .52-.422.943-.943.943z"/>
-            </svg>
-          </div>
-          <h2 class="card-title">微信支付</h2>
-          <p class="card-desc">使用微信扫一扫，感谢您的支持</p>
-          <button class="card-btn wechat-btn" type="button" data-open="wechat">
-            查看收款码
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </article>
-
-        <!-- 支付宝 -->
-        <article class="donate-card" data-target="alipay">
-          <div class="card-brand alipay">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M21.422 15.358c-3.22-1.386-3.87-2.37-3.87-2.37.594-.942 1.254-2.082 1.254-2.082l.006-.012c.324-.696.618-1.524.618-2.25 0-2.424-1.452-4.176-3.876-4.176h-4.62c-2.13 0-3.99 1.752-3.99 3.876 0 1.596.93 2.94 2.346 3.642-.288.072-1.104.222-1.674.42 1.464.948 1.998 1.326 1.998 1.326.006 0-3.702.87-5.352 3.378-1.626 2.478 1.182 3.42 3.378 3.42 1.986 0 3.348-.876 4.62-2.13 1.272 1.254 3.06 2.13 5.352 2.13.036 0 .072 0 .108-.006h.054c1.632-.072 3.198-.96 4.2-2.244.294-.36-.66-1.422-.852-1.53l-.006-.012zm-11.382-8.49c-.42 0-.762-.342-.762-.762 0-.42.342-.762.762-.762.42 0 .762.342.762.762 0 .42-.342.762-.762.762zm2.76 0c-.42 0-.762-.342-.762-.762 0-.42.342-.762.762-.762.42 0 .762.342.762.762 0 .42-.342.762-.762.762zm4.62 7.5c-1.062.108-2.214-.402-2.448-.426 1.068-1.152 2.76-3.12 2.76-3.12l-1.776-.9s-2.01 2.946-3.3 3.828c-1.29.882-2.118-.078-2.118-1.032 0-.864.876-2.13 2.256-2.7.42-.18.84-.282 1.182-.354-1.2-.18-2.79-.336-3.57-1.578 0 0-.678 1.29-1.5 2.076-1.278 1.23-2.904.558-2.904-.222 0-.888.75-1.68 1.674-1.68.432 0 .858.168 1.17.438.204-.246.504-.51.504-.51-1.752-1.158-2.784-2.688-2.784-4.194 0-1.494 1.152-2.664 2.778-2.664h4.62c1.464 0 2.664.978 2.664 2.964 0 .63-.234 1.296-.492 1.86l-.006.006c-.078.18-.138.312-.138.312.006.006.006.006.42-.048.192.114 1.92 1.02 2.466 1.5-1.296.63-1.596.978-1.596.978 0 0 1.65.546 3.69 1.53-.36 1.272-1.86 2.016-2.85 2.016z"/>
-            </svg>
-          </div>
-          <h2 class="card-title">支付宝</h2>
-          <p class="card-desc">使用支付宝扫一扫，感谢您的支持</p>
-          <button class="card-btn alipay-btn" type="button" data-open="alipay">
-            查看收款码
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 弹窗 -->
-    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
-      <div class="modal-backdrop" data-close></div>
-      <div class="modal-panel" role="document">
-        <button class="modal-close" type="button" data-close aria-label="关闭">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
-        <h2 class="modal-title" id="modal-title">微信支付</h2>
-        <p class="modal-tip">请使用<strong>微信</strong>扫一扫下方二维码完成打赏</p>
-        <div class="qrcode-wrap">
-          <img id="modal-qrcode" class="qrcode" alt="收款二维码" src="" draggable="false">
-          <p class="qrcode-placeholder" id="qrcode-placeholder" hidden>请将收款码图片放到 <code>image/</code> 目录</p>
-        </div>
-        <a class="modal-download" id="modal-download" href="#" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-          </svg>
-          保存二维码
-        </a>
-        <p class="modal-footnote">长按或右键也可保存图片 · 感谢您的慷慨 ❤</p>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p>© <span id="year"></span> · 感谢每一位支持者 · 用 <span class="heart">♥</span> 维护开源</p>
-      <p class="footer-meta">Powered by GitHub Pages</p>
-    </footer>
-
-  </main>
-
-  <script src="assets/js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="感谢您的支持，您的每一份心意都是持续维护开源项目的动力。支持微信支付与支付宝。"
+    />
+    <meta name="theme-color" content="#0c0a09" />
+    <meta property="og:title" content="赞助支持 · MinimaxFlora" />
+    <meta property="og:description" content="让开源，继续发生。感谢每一位支持者。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>赞助支持 · MinimaxFlora</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

@@ -1,70 +1,77 @@
-# 💛 Donate Page
+# Donate Page
 
-一个简洁美观的开源打赏页面，通过 **GitHub Pages** 免费部署，支持**微信支付**与**支付宝**双收款码。
+一个高端、专业、响应式的开源赞助页面，支持微信支付与支付宝双收款码，通过 GitHub Pages 静态部署。
 
-纯 HTML / CSS / JS，无任何外部依赖，开箱即用。
+**在线访问：** https://pay.tatalvpai.vip/
 
-## ✨ 特性
+## 特性
 
-- 🎨 现代渐变 + 毛玻璃卡片设计，深浅色主题自动适配系统
-- 📱 完全响应式，手机 / 平板 / 桌面均完美展示
-- 🖼️ 点击卡片弹出收款码大图，支持一键保存 / 长按识别
-- ⚡ 零依赖、零构建，推送即部署
-- 🌙 尊重 `prefers-reduced-motion`，弱动画偏好自动降级
+- Vue 3 + TypeScript + Vite + Naive UI，单页静态站点
+- Tailwind CSS 4 + Naive UI，深浅色主题
+- Lucide Vue Next 图标，Motion for Vue 动效
+- Vue I18n 中英文完整切换
+- Vue Router（首页 / 感谢页 / 404）与 Pinia 偏好持久化
+- Zod 校验收款配置、金额与本地偏好
+- Naive UI 组件库（Button、Card、Tag、Modal、InputNumber 等）
+- ESLint + Prettier + vue-tsc 代码质量门禁
+- Vitest 单元/组件测试与 Playwright 端到端测试
+- pnpm 包管理，GitHub Actions 自动检查、构建并部署 Pages
 
-## 🚀 快速开始
+## 收款码
 
-### 1. 部署到 GitHub Pages
+真实收款码保留在原位置，替换同名文件即可：
+
+```text
+image/wechat.png   微信收款码
+image/alipay.png   支付宝收款码
+```
+
+页面会直接展示二维码供扫码，也支持点击放大、保存图片。金额选择仅作提示，扫码后需在付款页面手动输入。
+
+## 本地开发
+
+需要 Node.js 22.12+ 与 pnpm 10+。
 
 ```bash
-# 克隆本仓库
-git clone https://github.com/MinimaxFlora/donate-page.git
-cd donate-page
-
-# 放入你的收款码图片（保持文件名一致）
-#   image/wechat.png   ← 微信收款码
-#   image/alipay.png   ← 支付宝收款码
-
-git add .
-git commit -m "添加收款码"
-git push origin main
+pnpm install
+pnpm dev
 ```
 
-推送后 GitHub Actions 会自动部署，页面地址为：
+常用命令：
 
+```bash
+pnpm lint          # ESLint
+pnpm format:check  # Prettier 检查
+pnpm typecheck     # vue-tsc 类型检查
+pnpm test          # Vitest
+pnpm build         # 类型检查 + 生产构建
+pnpm preview       # 预览生产构建
+pnpm test:e2e      # Playwright（需先 pnpm build，并安装浏览器）
+pnpm check         # lint + typecheck + test + build
 ```
-https://<你的用户名>.github.io/donate-page/
-```
 
-> 也可以在仓库 **Settings → Pages** 查看部署状态与地址。
+## 目录结构
 
-### 2. 自定义
-
-| 想要修改 | 位置 |
-| --- | --- |
-| 收款码图片 | `image/wechat.png`、`image/alipay.png`（保持文件名不变即可） |
-| 标题 / 副标题 / 文案 | `index.html` 的 hero 区块 |
-| 收款方式名称 | `assets/js/main.js` 顶部的 `QRCODES` 配置 |
-| 主题颜色 | `assets/css/style.css` 顶部的 `--wechat` / `--alipay` 变量 |
-
-## 📁 目录结构
-
-```
+```text
 donate-page/
-├── index.html               # 页面主体
-├── assets/
-│   ├── css/style.css        # 样式（深浅色主题）
-│   └── js/main.js           # 交互（弹窗 / 图片处理）
-├── image/                   # ★ 收款码图片放这里
-│   ├── wechat.png           # 微信收款码（占位）
-│   └── alipay.png           # 支付宝收款码（占位）
-└── .github/workflows/pages.yml  # Pages 自动部署
+├── .github/workflows/pages.yml  # 检查、构建与 Pages 部署
+├── e2e/                         # Playwright 测试
+├── image/                       # 微信 / 支付宝收款码
+├── public/                      # favicon 等静态资源
+├── src/
+│   ├── components/              # 业务组件（Naive UI）
+│   ├── config/                  # Zod 收款配置
+│   ├── i18n/                    # 中英文文案
+│   ├── router/                  # Vue Router
+│   ├── stores/                  # Pinia 状态
+│   └── views/                   # 页面
+└── tests/                       # Vitest 测试
 ```
 
-## 📄 许可
+## 部署
 
-MIT License — 自由使用、修改与分享。
+推送到 `main` 后，GitHub Actions 会依次执行 lint、格式检查、类型检查、单元测试与构建，全部通过后部署 `dist/` 到 GitHub Pages。仓库 **Settings → Pages → Source** 需设置为 **GitHub Actions**。
 
----
+## License
 
-用 ❤ 维护开源，感谢每一位支持者。
+MIT License — see [LICENSE](LICENSE).
