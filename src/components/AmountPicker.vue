@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Heart } from 'lucide-vue-next'
+import { Check } from 'lucide-vue-next'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { amountSchema, suggestedAmounts } from '@/config/donate'
@@ -59,10 +59,6 @@ function applyCustom() {
       >
         ¥{{ amount.toFixed(2) }}
       </NButton>
-      <NButton round :type="store.amount === null ? 'primary' : 'default'" @click="choose(null)">
-        <template #icon><Heart class="size-4" /></template>
-        {{ t('amount.clear') }}
-      </NButton>
     </div>
 
     <form class="mt-6 flex max-w-md gap-2" @submit.prevent="applyCustom">
@@ -72,7 +68,7 @@ function applyCustom() {
         v-model:value="custom"
         class="flex-1"
         :min="0.01"
-        :max="100000"
+        :max="1000"
         :precision="2"
         :show-button="false"
         :placeholder="t('amount.placeholder')"

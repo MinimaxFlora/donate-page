@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ArrowUpRight, ScanLine } from 'lucide-vue-next'
+import { ArrowUpRight, ShieldCheck } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import type { PaymentMethod } from '@/config/donate'
 import BrandMark from './BrandMark.vue'
 import { NButton, NCard } from 'naive-ui'
 
-defineProps<{ method: PaymentMethod; selected: boolean }>()
-const emit = defineEmits<{ open: [PaymentMethod] }>()
+defineProps<{ method: PaymentMethod; selected: boolean; loading: boolean; disabled: boolean }>()
+const emit = defineEmits<{ pay: [PaymentMethod] }>()
 const { t } = useI18n()
 </script>
 
@@ -28,7 +28,7 @@ const { t } = useI18n()
       >
         <BrandMark :id="method.id" class="size-8" />
       </div>
-      <ScanLine class="size-5 text-stone-400 dark:text-stone-500" />
+      <ShieldCheck class="size-5 text-stone-400 dark:text-stone-500" />
     </div>
 
     <h3 class="relative mt-6 text-2xl font-bold tracking-tight">
@@ -38,30 +38,17 @@ const { t } = useI18n()
       {{ t(`payment.${method.id}.desc`) }}
     </p>
 
-    <button
-      type="button"
-      class="relative mt-7 block w-full cursor-zoom-in overflow-hidden rounded-3xl bg-white p-3 shadow-inner ring-1 ring-stone-900/5 transition duration-500 group-hover:shadow-xl"
-      :aria-label="`${t('payment.view')} ${t(`payment.${method.id}.name`)}`"
-      @click="emit('open', method)"
-    >
-      <img
-        :src="method.qrImage"
-        :alt="`${t(`payment.${method.id}.name`)} QR`"
-        class="mx-auto aspect-[4/5] w-full max-w-72 object-contain transition duration-700 group-hover:scale-[1.025]"
-        loading="lazy"
-        draggable="false"
-      />
-    </button>
-
     <NButton
       block
       round
       size="large"
       class="relative mt-6 !text-white"
       :color="method.accent"
-      @click="emit('open', method)"
+      :loading="loading"
+      :disabled="disabled"
+      @click="emit('pay', method)"
     >
-      {{ t('payment.view') }}
+      {{ loading ? t('payment.redirecting') : t('payment.pay') }}
       <template #icon><ArrowUpRight class="size-4" /></template>
     </NButton>
   </NCard>

@@ -1,0 +1,19 @@
+name = "pay-api"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+
+# 易支付 V2 (RSA) only. Secrets, set with wrangler secret put:
+#   EPAY_MERCHANT_PRIVATE_KEY  merchant RSA private key (PKCS#8 PEM)
+#   EPAY_PLATFORM_PUBLIC_KEY   platform RSA public key (SPKI PEM)
+# Never put either key in the frontend, repository, or GitHub Pages.
+[vars]
+EPAY_PID = "6677"
+EPAY_GATEWAY = "https://www.ezfp.cn"
+ALLOWED_ORIGIN = "https://pay.tatalvpai.vip"
+RETURN_URL = "https://pay.tatalvpai.vip/#/thanks"
+PRODUCT_NAME = "开源项目赞助"
+MAX_AMOUNT = "1000"
+
+# Bind a KV namespace named ORDERS in the Cloudflare dashboard for
+# order amount verification and idempotent notify handling. The
+# Worker refuses to create orders without it.

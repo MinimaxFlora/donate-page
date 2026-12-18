@@ -2,7 +2,12 @@ import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import DonateCard from '@/components/DonateCard.vue'
-import { amountSchema, paymentMethods, paymentMethodSchema } from '@/config/donate'
+import {
+  amountSchema,
+  createOrderResponseSchema,
+  paymentMethods,
+  paymentMethodSchema,
+} from '@/config/donate'
 import { i18n, messages } from '@/i18n'
 import { usePreferencesStore } from '@/stores/preferences'
 
@@ -14,11 +19,25 @@ function flatten(value: unknown, prefix = ''): string[] {
 }
 
 describe('donate config', () => {
-  it('keeps both real QR payment methods valid', () => {
+  it('keeps both payment methods valid', () => {
     expect(paymentMethods.map((method) => method.id)).toEqual(['wechat', 'alipay'])
     expect(paymentMethods.every((method) => paymentMethodSchema.safeParse(method).success)).toBe(
       true,
     )
+  })
+
+  it('validates pay-api order responses', () => {
+    expect(
+      createOrderResponseSchema.safeParse({
+        ok: true,
+        out_trade_no: 'D1',
+        pay_url: 'https://www.ezfp.cn/checkout',
+      }).success,
+    ).toBe(true)
+    expect(
+      createOrderResponseSchema.safeParse({ out_trade_no: 'D1', pay_url: 'http://x.test' }).success,
+    ).toBe(false)
+    expect(createOrderResponseSchema.safeParse({ out_trade_no: 'D1' }).success).toBe(false)
   })
 
   it('validates amounts with at most two decimals', () => {
@@ -59,10 +78,10 @@ describe('i18n', () => {
 describe('DonateCard', () => {
   it('emits the selected payment method', async () => {
     const wrapper = mount(DonateCard, {
-      props: { method: paymentMethods[0]!, selected: false },
+      props: { method: paymentMethods[0]!, selected: false, loading: false, disabled: false },
       global: { plugins: [i18n] },
     })
-    await wrapper.findAll('button')[1]!.trigger('click')
-    expect(wrapper.emitted('open')?.[0]).toEqual([paymentMethods[0]])
+    await wrapper.findAll('button')[0]!.trigger('click')
+    expect(wrapper.emitted('pay')?.[0]).toEqual([paymentMethods[0]])
   })
 })

@@ -1,18 +1,24 @@
 <script setup lang="ts">
-import { ArrowDown, ArrowRight, Cpu, Download, Heart, Server, Wrench } from 'lucide-vue-next'
+import { ArrowDown, ArrowRight, Cpu, Heart, Server, ShieldCheck, Wrench } from 'lucide-vue-next'
 import { Motion } from 'motion-v'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AmountPicker from '@/components/AmountPicker.vue'
 import BrandMark from '@/components/BrandMark.vue'
 import DonateCard from '@/components/DonateCard.vue'
-import { NButton, NModal, NTag } from 'naive-ui'
-import { paymentMethods, type PaymentMethod } from '@/config/donate'
+import { NButton, NTag } from 'naive-ui'
+import {
+  createOrderResponseSchema,
+  payApiBase,
+  paymentMethods,
+  type PaymentMethod,
+} from '@/config/donate'
 import { usePreferencesStore } from '@/stores/preferences'
 
 const { t } = useI18n()
 const store = usePreferencesStore()
-const active = ref<PaymentMethod | null>(null)
+const paying = ref<PaymentMethod['id'] | null>(null)
+const payFailed = ref(false)
 
 const purposes = computed(() => [
   { icon: Server, key: 'server' },
@@ -20,9 +26,27 @@ const purposes = computed(() => [
   { icon: Wrench, key: 'time' },
 ])
 
-function open(method: PaymentMethod) {
-  active.value = method
+async function pay(method: PaymentMethod) {
+  if (!store.amount || paying.value) return
+  paying.value = method.id
+  payFailed.value = false
   store.setMethod(method.id)
+  try {
+    const response = await fetch(`${payApiBase}/api/orders`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        amount: store.amount,
+        type: method.id === 'wechat' ? 'wxpay' : 'alipay',
+      }),
+    })
+    if (!response.ok) throw new Error('create order failed')
+    const order = createOrderResponseSchema.parse(await response.json())
+    window.location.assign(order.pay_url || order.pay_info!)
+  } catch {
+    payFailed.value = true
+    paying.value = null
+  }
 }
 </script>
 
@@ -151,10 +175,29 @@ function open(method: PaymentMethod) {
           :in-view-options="{ once: true, margin: '-60px' }"
           :transition="{ duration: 0.65, delay: index * 0.12 }"
         >
-          <DonateCard :method="method" :selected="store.method === method.id" @open="open" />
+          <DonateCard
+            :method="method"
+            :selected="store.method === method.id"
+            :loading="paying === method.id"
+            :disabled="paying !== null || !store.amount"
+            @pay="pay"
+          />
         </Motion>
       </div>
     </section>
+
+    <p
+      class="mx-auto mt-8 flex max-w-4xl items-center justify-center gap-2 text-center text-sm text-stone-500 dark:text-stone-400"
+    >
+      <ShieldCheck class="size-4 shrink-0" />{{ t('payment.secure') }}
+    </p>
+    <p
+      v-if="payFailed"
+      role="alert"
+      class="mx-auto mt-4 max-w-4xl text-center text-sm font-semibold text-red-600 dark:text-red-400"
+    >
+      {{ t('payment.failed') }}
+    </p>
 
     <section id="purpose" class="scroll-mt-8 py-24">
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -197,54 +240,5 @@ function open(method: PaymentMethod) {
         </div>
       </div>
     </section>
-
-    <NModal
-      :show="active !== null"
-      preset="card"
-      :style="{ width: 'min(28rem, calc(100vw - 1.5rem))' }"
-      :bordered="false"
-      @update:show="
-        (show: boolean) => {
-          if (!show) active = null
-        }
-      "
-    >
-      <div v-if="active" class="text-center">
-        <div
-          class="mx-auto grid size-14 place-items-center rounded-2xl text-white shadow-lg"
-          :style="{ backgroundColor: active.accent }"
-        >
-          <BrandMark :id="active.id" class="size-8" />
-        </div>
-        <h2 class="mt-5 text-2xl font-bold">{{ t(`payment.${active.id}.name`) }}</h2>
-        <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
-          {{ t('payment.scanTip', { tool: t(`payment.${active.id}.tool`) }) }}
-        </p>
-        <p
-          v-if="store.amount"
-          class="mx-auto mt-4 w-fit rounded-full bg-gold/15 px-4 py-2 text-sm font-semibold text-amber-800 dark:text-gold-light"
-        >
-          {{ t('payment.amountTip', { amount: store.amount.toFixed(2) }) }}
-        </p>
-        <div class="mt-6 rounded-[1.75rem] bg-white p-3 ring-1 ring-stone-900/5">
-          <img
-            :src="active.qrImage"
-            :alt="`${t(`payment.${active.id}.name`)} QR`"
-            class="mx-auto max-h-[52dvh] w-full object-contain"
-            draggable="false"
-          />
-        </div>
-        <a
-          :href="active.qrImage"
-          :download="active.downloadName"
-          class="mt-6 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98]"
-          :style="{ backgroundColor: active.accent }"
-        >
-          <Download class="size-4" />
-          {{ t('payment.download') }}
-        </a>
-        <p class="mt-4 text-xs text-stone-400">{{ t('payment.longPress') }}</p>
-      </div>
-    </NModal>
   </main>
 </template>

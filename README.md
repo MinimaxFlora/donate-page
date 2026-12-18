@@ -1,6 +1,6 @@
 # Donate Page
 
-一个高端、专业、响应式的开源赞助页面，支持微信支付与支付宝双收款码，通过 GitHub Pages 静态部署。
+一个高端、专业、响应式的开源赞助页面，通过易支付收银台支持微信支付与支付宝，前端由 GitHub Pages 部署，签名由 Cloudflare Worker 处理。
 
 **在线访问：** https://pay.tatalvpai.vip/
 
@@ -12,21 +12,18 @@
 - Vue I18n 中英文完整切换
 - Vue Router（首页 / 感谢页 / 404）与 Pinia 偏好持久化
 - Zod 校验收款配置、金额与本地偏好
-- Naive UI 组件库（Button、Card、Tag、Modal、InputNumber 等）
+- Naive UI 组件库（Button、Card、Tag、InputNumber 等）
 - ESLint + Prettier + vue-tsc 代码质量门禁
 - Vitest 单元/组件测试与 Playwright 端到端测试
 - pnpm 包管理，GitHub Actions 自动检查、构建并部署 Pages
 
-## 收款码
+## 易支付
 
-真实收款码保留在原位置，替换同名文件即可：
-
-```text
-image/wechat.png   微信收款码
-image/alipay.png   支付宝收款码
-```
-
-页面会直接展示二维码供扫码，也支持点击放大、保存图片。金额选择仅作提示，扫码后需在付款页面手动输入。
+- 商户 pid：`6677`；新版 V2 网关：`https://www.ezfp.cn/api/pay/submit`（RSA 签名）
+- 商户 RSA 私钥只存 Cloudflare Worker Secret `EPAY_MERCHANT_PRIVATE_KEY`，绝不进入前端、仓库或 Pages 构建。
+- Worker 位于 `worker/`，部署与安全边界见 [worker/README.md](worker/README.md)。
+- 前端默认请求 `https://pay-api.tatalvpai.vip`，公开变量 `VITE_PAY_API_BASE` 可覆盖。
+- 密钥未配置时页面提示支付暂未开通，不会生成订单。
 
 ## 本地开发
 
@@ -56,7 +53,7 @@ pnpm check         # lint + typecheck + test + build
 donate-page/
 ├── .github/workflows/pages.yml  # 检查、构建与 Pages 部署
 ├── e2e/                         # Playwright 测试
-├── image/                       # 微信 / 支付宝收款码
+├── worker/                      # 易支付签名与回调 Worker
 ├── public/                      # favicon 等静态资源
 ├── src/
 │   ├── components/              # 业务组件（Naive UI）

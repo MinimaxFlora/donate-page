@@ -24,7 +24,7 @@ function initialPreferences(): Preferences {
       typeof navigator !== 'undefined' && !navigator.language.toLowerCase().startsWith('zh')
         ? 'en'
         : 'zh-CN',
-    amount: null,
+    amount: 18.8,
     method: null,
   }
 
