@@ -23,7 +23,6 @@ export default {
     pay: 'Pay now',
     redirecting: 'Redirecting…',
     total: 'Total',
-    secure: 'Signing and credentials stay on the server; this page stores no payment details.',
     failed: 'Could not create the order',
     close: 'OK',
     wechat: 'WeChat Pay',

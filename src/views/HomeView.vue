@@ -165,7 +165,6 @@ async function pay() {
           {{ paying ? t('checkout.redirecting') : t('checkout.pay') }}
           <ArrowRight class="size-4 rtl:rotate-180" />
         </button>
-        <p class="mt-3 text-center text-xs leading-5 opacity-50">{{ t('checkout.secure') }}</p>
       </div>
     </section>
 

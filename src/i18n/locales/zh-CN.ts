@@ -23,7 +23,6 @@ export default {
     pay: '立即支付',
     redirecting: '正在跳转…',
     total: '合计',
-    secure: '签名与密钥只在服务端处理，页面不保存支付信息。',
     failed: '创建订单失败',
     close: '知道了',
     wechat: '微信支付',

@@ -23,7 +23,6 @@ export default {
     pay: '지금 결제',
     redirecting: '이동 중…',
     total: '합계',
-    secure: '서명과 자격 증명은 서버에서만 처리되며, 이 페이지에는 결제 정보가 저장되지 않습니다.',
     failed: '주문을 만들 수 없습니다',
     close: '확인',
     wechat: '위챗페이',

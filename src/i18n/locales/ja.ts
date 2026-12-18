@@ -23,7 +23,6 @@ export default {
     pay: '今すぐ支払う',
     redirecting: '移動中…',
     total: '合計',
-    secure: '署名と認証情報はサーバー側のみで処理され、このページは決済情報を保存しません。',
     failed: '注文を作成できませんでした',
     close: 'OK',
     wechat: 'WeChat Pay',
