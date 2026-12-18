@@ -53,7 +53,7 @@ export default {
     back: 'Back to support page',
     github: 'Visit GitHub',
   },
-  footer: 'Maintained with care · Thank you to every supporter',
+  footerRights: 'All rights reserved',
   footerBrand: 'Support the author',
   notFound: {
     title: 'Page not found',

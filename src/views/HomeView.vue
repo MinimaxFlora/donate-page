@@ -117,10 +117,8 @@ async function pay() {
             :placeholder="t('checkout.placeholder')"
             @update:value="applyCustom"
           >
-            <template #prefix>¥</template>
-            <template #suffix>{{ t('checkout.unit') }}</template>
           </NInputNumber>
-          <p v-if="invalid" class="mt-2 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
+          <p v-if="invalid" class="col-span-3 text-sm opacity-60">{{ t('checkout.invalid') }}</p>
         </div>
 
         <h2 class="mt-5 text-sm font-semibold tracking-[0.18em] uppercase">

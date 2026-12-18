@@ -86,6 +86,18 @@ body {
   align-items: center;
   font-size: 1rem;
   font-weight: 600;
+  padding-inline: 0.75rem;
+}
+.amount-custom .n-input__prefix {
+  margin-inline-end: 0.25rem;
+}
+.amount-custom .n-input__input {
+  min-width: 0;
+  flex: 1;
+}
+.amount-custom .n-input__input-el::placeholder {
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 .amount-custom .n-input__input,
 .amount-custom .n-input__input-el {

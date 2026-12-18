@@ -53,7 +53,7 @@ export default {
     back: '후원 페이지로',
     github: 'GitHub 방문',
   },
-  footer: '정성껏 유지보수합니다 · 모든 후원자께 감사합니다',
+  footerRights: '모든 권리 보유',
   footerBrand: '작가 후원하기',
   notFound: {
     title: '페이지를 찾을 수 없습니다',

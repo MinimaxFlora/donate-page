@@ -53,7 +53,7 @@ export default {
     back: '回到贊助頁',
     github: '去 GitHub 看看',
   },
-  footer: '用心維護開源 · 感謝每一位支持者',
+  footerRights: '版權所有',
   footerBrand: '打賞作者',
   notFound: {
     title: '頁面不存在',

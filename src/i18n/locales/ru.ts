@@ -54,7 +54,7 @@ export default {
     back: 'На страницу поддержки',
     github: 'Открыть GitHub',
   },
-  footer: 'Сопровождается с заботой · Спасибо каждому',
+  footerRights: 'Все права защищены',
   footerBrand: 'Поддержать автора',
   notFound: {
     title: 'Страница не найдена',

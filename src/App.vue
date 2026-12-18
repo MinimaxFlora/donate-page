@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, Github, Heart, Moon, Sun } from 'lucide-vue-next'
+import { ChevronDown, Github, Moon, Sun } from 'lucide-vue-next'
 import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -55,9 +55,10 @@ watch(
       <header
         class="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
       >
-        <RouterLink to="/" aria-label="Home"
-          ><img src="/logo.svg" alt="" class="size-9"
-        /></RouterLink>
+        <RouterLink to="/" class="inline-flex items-center gap-2.5" aria-label="Home">
+          <img src="/logo.svg" alt="" class="size-9" />
+          <span class="text-base font-semibold tracking-wide">{{ t('footerBrand') }}</span>
+        </RouterLink>
 
         <nav class="flex items-center gap-1.5">
           <div class="relative">
@@ -123,22 +124,11 @@ watch(
       <div class="min-h-0 flex-1 overflow-hidden"><RouterView /></div>
 
       <footer class="mx-auto w-full max-w-6xl shrink-0 px-5 pb-4 sm:px-8">
-        <div
-          class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-stone-900/10 pt-4 dark:border-white/10"
+        <p
+          class="border-t border-stone-900/10 pt-4 text-center text-xs tracking-wide opacity-55 dark:border-white/10"
         >
-          <span class="inline-flex items-center gap-2.5">
-            <img src="/logo.svg" alt="" class="size-6" />
-            <span class="text-sm font-semibold tracking-[0.14em]">{{ t('footerBrand') }}</span>
-            <span class="hidden h-3 w-px bg-stone-900/20 sm:block dark:bg-white/20" />
-            <span class="hidden text-xs tracking-[0.18em] uppercase opacity-45 sm:block">
-              MinimaxFlora
-            </span>
-          </span>
-          <p class="inline-flex items-center gap-2 text-xs tracking-wide opacity-55">
-            <Heart class="size-3.5 shrink-0" />
-            {{ t('footer') }}
-          </p>
-        </div>
+          © 2009-2026 pay.tatalvpai.vip {{ t('footerRights') }}
+        </p>
       </footer>
     </div>
   </NConfigProvider>

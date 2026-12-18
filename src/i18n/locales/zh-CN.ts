@@ -53,7 +53,7 @@ export default {
     back: '回到赞助页',
     github: '去 GitHub 看看',
   },
-  footer: '用心维护开源 · 感谢每一位支持者',
+  footerRights: '版权所有',
   footerBrand: '打赏作者',
   notFound: {
     title: '页面不存在',

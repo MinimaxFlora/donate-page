@@ -53,7 +53,7 @@ export default {
     back: 'サポートページへ',
     github: 'GitHub を見る',
   },
-  footer: '心を込めて保守しています · すべての支援者に感謝',
+  footerRights: '無断転載を禁じます',
   footerBrand: '作者を支援',
   notFound: {
     title: 'ページが見つかりません',

@@ -54,7 +54,7 @@ export default {
     back: 'بازگشت به صفحه حمایت',
     github: 'مشاهده GitHub',
   },
-  footer: 'با دقت نگهداری می‌شود · ممنون از همه حامیان',
+  footerRights: 'تمامی حقوق محفوظ است',
   footerBrand: 'حمایت از نویسنده',
   notFound: {
     title: 'صفحه پیدا نشد',
