@@ -52,8 +52,13 @@ watch(
     :theme-overrides="themeOverrides"
   >
     <div class="relative flex h-dvh flex-col overflow-hidden">
+      <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-blob ambient-blob--warm" />
+        <span class="ambient-blob ambient-blob--violet" />
+        <span class="ambient-blob ambient-blob--soft" />
+      </div>
       <header
-        class="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
+        class="relative z-10 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 py-3 sm:px-8"
       >
         <RouterLink to="/" class="inline-flex items-center gap-2.5" aria-label="Home">
           <img src="/logo.svg" alt="" class="size-9" />
@@ -121,9 +126,9 @@ watch(
         </nav>
       </header>
 
-      <div class="min-h-0 flex-1 overflow-hidden"><RouterView /></div>
+      <div class="relative z-10 min-h-0 flex-1 overflow-hidden"><RouterView /></div>
 
-      <footer class="mx-auto w-full max-w-6xl shrink-0 px-5 pb-4 sm:px-8">
+      <footer class="relative z-10 mx-auto w-full max-w-6xl shrink-0 px-5 pb-4 sm:px-8">
         <p
           class="border-t border-stone-900/10 pt-4 text-center text-xs tracking-wide opacity-55 dark:border-white/10"
         >
