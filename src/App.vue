@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChevronDown, Github, Heart, Moon, Sun } from 'lucide-vue-next'
-import { darkTheme, NConfigProvider, NDropdown, type GlobalThemeOverrides } from 'naive-ui'
-import { computed, watch } from 'vue'
+import { darkTheme, NConfigProvider, type GlobalThemeOverrides } from 'naive-ui'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
 import { localeOptions, type Locale } from '@/i18n'
@@ -25,6 +25,11 @@ const { t, locale } = useI18n()
 const currentLocaleLabel = computed(
   () => localeOptions.find((option) => option.key === store.locale)?.label ?? '简体中文',
 )
+const showLocales = ref(false)
+function selectLocale(key: Locale) {
+  store.setLocale(key)
+  showLocales.value = false
+}
 
 store.applyTheme()
 locale.value = store.locale
@@ -55,21 +60,44 @@ watch(
         /></RouterLink>
 
         <nav class="flex items-center gap-1.5">
-          <NDropdown
-            trigger="click"
-            :options="[...localeOptions]"
-            @select="(key: string) => store.setLocale(key as Locale)"
-          >
+          <div class="relative">
             <button
               type="button"
               class="inline-flex h-10 items-center gap-1 rounded-full border border-stone-300/80 bg-white/70 px-3.5 text-sm transition-colors hover:bg-neutral-950 hover:text-white dark:border-white/15 dark:bg-white/5 dark:hover:bg-white dark:hover:text-neutral-950"
               :aria-label="t('nav.language')"
               :title="t('nav.language')"
+              aria-haspopup="menu"
+              :aria-expanded="showLocales"
+              @click="showLocales = !showLocales"
             >
               {{ currentLocaleLabel }}
               <ChevronDown class="size-4 opacity-60" />
             </button>
-          </NDropdown>
+            <div
+              v-if="showLocales"
+              class="fixed inset-0 z-40"
+              aria-hidden="true"
+              @click="showLocales = false"
+            />
+            <div
+              v-if="showLocales"
+              role="menu"
+              class="absolute end-0 z-50 mt-2 min-w-36 overflow-hidden rounded-2xl border border-stone-200 bg-white py-1.5 shadow-[0_20px_50px_-20px_rgba(60,45,20,0.45)] dark:border-white/10 dark:bg-neutral-900"
+            >
+              <button
+                v-for="option in localeOptions"
+                :key="option.key"
+                type="button"
+                role="menuitem"
+                class="flex w-full items-center justify-between gap-4 px-4 py-2 text-start text-sm transition-colors hover:bg-stone-100 dark:hover:bg-white/10"
+                :class="store.locale === option.key ? 'font-semibold' : 'opacity-70'"
+                @click="selectLocale(option.key as Locale)"
+              >
+                {{ option.label }}
+                <span v-if="store.locale === option.key" class="size-1.5 rounded-full bg-current" />
+              </button>
+            </div>
+          </div>
           <button
             type="button"
             class="grid size-10 place-items-center rounded-full border border-stone-300/80 bg-white/70 dark:border-white/15 dark:bg-white/5 transition-colors hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950"
